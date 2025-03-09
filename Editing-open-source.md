@@ -39,4 +39,27 @@ This is default settings of server ip. For default settings of legacy chat is 12
         return {"status": "error", "message": str(e)}`
 On this line of code, its opens new socket connection and sends json to the server that we set up. And waits the json reply.
 
-# THIS PAGE WILL UPDATE SOON! STILL MAKING THIS
+`class LegacyChatApp:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("LegacyChat")
+        self.username = None
+        self.buddies = {}     # buddy_username -> buddy_name mapping
+        # chat_windows holds tuples: (chat_window, display_widget, entry_widget)
+        self.chat_windows = {}
+        self.create_login_signup()
+
+    def create_login_signup(self):
+        for widget in self.root.winfo_children():
+            widget.destroy()
+        frame = tk.Frame(self.root)
+        frame.pack(pady=20)
+        tk.Label(frame, text="Welcome to LegacyChat", font=('Helvetica', 16)).pack(pady=10)
+        tk.Button(frame, text="Sign Up", command=self.signup_window, width=20).pack(pady=5)
+        tk.Button(frame, text="Log In", command=self.login_window, width=20).pack(pady=5)
+`
+
+The line here is shows a window with title "LegacyChat" and this have settings until we signed up or logged. Its creates a three elements. Text, button, button. First text is welcoming to the legacy chat and two buttons for logging or signing up here.
+
+
+THIS PAGE STILL UNDER EDITING SO U CAN ADD SOMETHING.
